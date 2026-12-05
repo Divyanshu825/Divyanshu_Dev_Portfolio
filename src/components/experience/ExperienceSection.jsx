@@ -7,11 +7,11 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative py-28 bg-[#F8F8FA] dark:bg-[#080B14] text-slate-900 dark:text-white overflow-hidden transition-colors duration-300"
+      className="relative py-28 bg-[#FAF8F6] dark:bg-[#090402] text-slate-900 dark:text-white overflow-hidden transition-colors duration-300"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/4 w-96 h-96 rounded-full bg-purple-600/5 dark:bg-purple-600/10 blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-cyan-500/5 dark:bg-cyan-500/10 blur-[130px] pointer-events-none" />
+      {/* Warm background ambient lighting */}
+      <div className="absolute top-1/2 left-1/4 w-96 h-96 rounded-full bg-[#FF5E1A]/5 dark:bg-[#FF5E1A]/10 blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-amber-500/5 dark:bg-amber-500/10 blur-[130px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -20,7 +20,7 @@ export default function ExperienceSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-mono mb-4"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 dark:bg-[#FF5E1A]/10 border border-orange-200 dark:border-[#FF5E1A]/25 text-[#EA580C] dark:text-[#FF5E1A] text-xs font-mono mb-4"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>CAREER PATH &amp; MILESTONES</span>
@@ -33,7 +33,7 @@ export default function ExperienceSection() {
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white mb-4"
           >
             Professional{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 dark:from-purple-400 dark:via-indigo-400 dark:to-cyan-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5E1A] to-amber-500 dark:from-[#FF5E1A] dark:to-amber-300">
               Experience &amp; Journey
             </span>
           </motion.h2>
@@ -42,7 +42,7 @@ export default function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-slate-600 dark:text-slate-400 text-base max-w-2xl mx-auto"
+            className="text-slate-600 dark:text-stone-400 text-base max-w-2xl mx-auto"
           >
             A timeline of continuous evolution—from architecting frontend micro-frontends to scaling distributed cloud backends.
           </motion.p>
@@ -51,7 +51,7 @@ export default function ExperienceSection() {
         {/* Timeline Container */}
         <div className="relative max-w-4xl mx-auto">
           {/* Vertical Glowing Timeline Line */}
-          <div className="absolute top-0 bottom-0 left-4 sm:left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-purple-500 via-cyan-500 to-purple-500/20" />
+          <div className="absolute top-0 bottom-0 left-4 sm:left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-[#FF5E1A] via-amber-500 to-[#FF5E1A]/20" />
 
           {/* Timeline Nodes */}
           <div className="space-y-12">
@@ -68,9 +68,9 @@ export default function ExperienceSection() {
                     isEven ? 'sm:flex-row-reverse' : ''
                   }`}
                 >
-                  {/* Central Node Dot with Pulse */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white dark:bg-[#080B14] border-2 border-cyan-500 dark:border-cyan-400 flex items-center justify-center z-10 shadow-[0_0_15px_rgba(6,182,212,0.4)] dark:shadow-[0_0_15px_rgba(6,182,212,0.6)]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 dark:from-purple-500 dark:to-cyan-400" />
+                  {/* Central Node Dot with Warm Glow */}
+                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white dark:bg-[#090402] border-2 border-[#FF5E1A] flex items-center justify-center z-10 shadow-[0_0_15px_rgba(255,94,26,0.45)] dark:shadow-[0_0_15px_rgba(255,94,26,0.6)]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#FF5E1A] to-amber-400" />
                   </div>
 
                   {/* Spacer for Desktop symmetry */}
@@ -82,29 +82,29 @@ export default function ExperienceSection() {
                       isEven ? 'sm:pr-12' : 'sm:pl-12'
                     } w-full`}
                   >
-                    <div className="p-6 rounded-3xl bg-white dark:bg-[#101626]/80 border border-slate-200 dark:border-white/10 shadow-md dark:shadow-xl hover:border-purple-400 dark:hover:border-purple-500/40 transition-all duration-300 group">
-                      {/* Period Badge & Company */}
+                    <div className="p-6 rounded-3xl bg-white dark:bg-[#140B06]/85 border border-stone-200 dark:border-white/10 shadow-md dark:shadow-xl hover:border-[#FF5E1A]/60 transition-all duration-300 group">
+                      {/* Period Badge & Location */}
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/20">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-orange-100 dark:bg-[#FF5E1A]/15 text-[#EA580C] dark:text-orange-300 border border-orange-200 dark:border-[#FF5E1A]/25">
                           <Calendar className="w-3.5 h-3.5" />
                           <span>{item.period}</span>
                         </span>
-                        <span className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 font-mono">
-                          <MapPin className="w-3 h-3 text-cyan-600 dark:text-cyan-400" />
+                        <span className="flex items-center gap-1 text-xs text-slate-500 dark:text-stone-400 font-mono">
+                          <MapPin className="w-3 h-3 text-[#FF5E1A]" />
                           {item.location}
                         </span>
                       </div>
 
                       {/* Role & Company Name */}
-                      <h3 className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-white mb-1 group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">
+                      <h3 className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-white mb-1 group-hover:text-[#FF5E1A] transition-colors">
                         {item.role}
                       </h3>
-                      <p className="text-sm font-semibold text-cyan-700 dark:text-cyan-400 mb-3">
+                      <p className="text-sm font-semibold text-[#EA580C] dark:text-amber-400 mb-3">
                         {item.company}
                       </p>
 
                       {/* Description */}
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-stone-300 mb-4 leading-relaxed">
                         {item.description}
                       </p>
 
@@ -112,8 +112,8 @@ export default function ExperienceSection() {
                       {item.achievements && (
                         <div className="space-y-2 mb-5">
                           {item.achievements.map((ach, aIdx) => (
-                            <div key={aIdx} className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                            <div key={aIdx} className="flex items-start gap-2 text-xs text-slate-600 dark:text-stone-400">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5E1A] shrink-0 mt-0.5" />
                               <span>{ach}</span>
                             </div>
                           ))}
@@ -121,11 +121,11 @@ export default function ExperienceSection() {
                       )}
 
                       {/* Tech Skills Pills */}
-                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-200 dark:border-white/10">
+                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-stone-200 dark:border-white/10">
                         {item.skills.map((s) => (
                           <span
                             key={s}
-                            className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/5"
+                            className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono bg-stone-100 dark:bg-white/5 text-slate-700 dark:text-stone-300 border border-stone-200 dark:border-white/5"
                           >
                             {s}
                           </span>
