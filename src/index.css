@@ -6,44 +6,44 @@
   :root,
   [data-theme='dark'],
   html.dark {
-    --background: #000000;
+    --background: #090402;
     --foreground: #F8FAFC;
-    --surface: #0A0C12;
-    --surface-secondary: #111522;
+    --surface: #120A06;
+    --surface-secondary: #1A0F0A;
     --border: rgba(255, 255, 255, 0.1);
-    --muted: #94A3B8;
-    --primary: #8B5CF6;
-    --accent: #06B6D4;
-    --card-background: rgba(16, 20, 32, 0.82);
-    --navbar-background: rgba(0, 0, 0, 0.78);
-    --bg-primary: #000000;
-    --bg-secondary: #0A0C12;
+    --muted: #A8A29E;
+    --primary: #FF5E1A;
+    --accent: #FB923C;
+    --card-background: rgba(20, 11, 7, 0.85);
+    --navbar-background: rgba(9, 4, 2, 0.85);
+    --bg-primary: #090402;
+    --bg-secondary: #120A06;
     --text-primary: #F8FAFC;
-    --text-muted: #94A3B8;
-    --accent-primary: #8B5CF6;
-    --accent-secondary: #06B6D4;
+    --text-muted: #A8A29E;
+    --accent-primary: #FF5E1A;
+    --accent-secondary: #FB923C;
     --border-color: rgba(255, 255, 255, 0.1);
   }
 
   [data-theme='light'],
   html.light {
-    --background: #F8F8FA;
-    --foreground: #111827;
+    --background: #FAF8F6;
+    --foreground: #171717;
     --surface: #FFFFFF;
-    --surface-secondary: #F1F2F6;
-    --border: rgba(15, 23, 42, 0.1);
-    --muted: #475569;
-    --primary: #7C3AED;
-    --accent: #0891B2;
+    --surface-secondary: #F3EEE9;
+    --border: rgba(23, 23, 23, 0.1);
+    --muted: #57534E;
+    --primary: #FF5E1A;
+    --accent: #EA580C;
     --card-background: rgba(255, 255, 255, 0.92);
-    --navbar-background: rgba(248, 248, 250, 0.86);
-    --bg-primary: #F8F8FA;
+    --navbar-background: rgba(250, 248, 246, 0.86);
+    --bg-primary: #FAF8F6;
     --bg-secondary: #FFFFFF;
-    --text-primary: #111827;
-    --text-muted: #475569;
-    --accent-primary: #7C3AED;
-    --accent-secondary: #0891B2;
-    --border-color: rgba(15, 23, 42, 0.1);
+    --text-primary: #171717;
+    --text-muted: #57534E;
+    --accent-primary: #FF5E1A;
+    --accent-secondary: #EA580C;
+    --border-color: rgba(23, 23, 23, 0.1);
   }
 
   html {

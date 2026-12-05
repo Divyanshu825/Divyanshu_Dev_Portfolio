@@ -17,11 +17,11 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative py-28 bg-[#F1F2F6] dark:bg-[#0B0F1D] text-slate-900 dark:text-white overflow-hidden transition-colors duration-300"
+      className="relative py-28 bg-[#F3EEE9] dark:bg-[#0D0603] text-slate-900 dark:text-white overflow-hidden transition-colors duration-300"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full bg-purple-600/5 dark:bg-purple-600/10 blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-1/4 w-96 h-96 rounded-full bg-cyan-500/5 dark:bg-cyan-500/10 blur-[130px] pointer-events-none" />
+      {/* Warm background ambient lighting */}
+      <div className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full bg-[#FF5E1A]/5 dark:bg-[#FF5E1A]/10 blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-1/3 right-1/4 w-96 h-96 rounded-full bg-amber-500/5 dark:bg-amber-500/10 blur-[130px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -30,7 +30,7 @@ export default function ProjectsSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-mono mb-4"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 dark:bg-[#FF5E1A]/10 border border-orange-200 dark:border-[#FF5E1A]/25 text-[#EA580C] dark:text-[#FF5E1A] text-xs font-mono mb-4"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>PORTFOLIO SHOWCASE</span>
@@ -43,7 +43,7 @@ export default function ProjectsSection() {
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white mb-4"
           >
             Featured Engineering{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 dark:from-purple-400 dark:via-indigo-400 dark:to-cyan-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5E1A] to-amber-500 dark:from-[#FF5E1A] dark:to-amber-300">
               Projects
             </span>
           </motion.h2>
@@ -52,7 +52,7 @@ export default function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-slate-600 dark:text-slate-400 text-base max-w-2xl mx-auto"
+            className="text-slate-600 dark:text-stone-400 text-base max-w-2xl mx-auto"
           >
             Production-grade web platforms and mobile apps built with modern full-stack architectures, intuitive interactions, and clean code.
           </motion.p>
@@ -67,16 +67,16 @@ export default function ProjectsSection() {
                 type="button"
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`relative px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 ${
+                className={`relative px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
                   isActive
-                    ? 'text-white font-semibold shadow-lg shadow-purple-600/25'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-[#101626]/70 border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none'
+                    ? 'text-white font-semibold shadow-lg shadow-orange-600/25'
+                    : 'text-slate-600 dark:text-stone-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-[#140B06]/80 border border-stone-200 dark:border-white/10 shadow-sm dark:shadow-none'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeProjectTab"
-                    className="absolute inset-0 bg-gradient-to-r from-purple-600 to-cyan-600 rounded-xl"
+                    className="absolute inset-0 bg-[#FF5E1A] rounded-full"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}
@@ -97,26 +97,26 @@ export default function ProjectsSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="group rounded-3xl bg-white dark:bg-[#101626]/80 border border-slate-200 dark:border-white/10 overflow-hidden shadow-md dark:shadow-xl hover:border-purple-400 dark:hover:border-purple-500/50 transition-all duration-500 flex flex-col hover:shadow-xl dark:hover:shadow-2xl dark:hover:shadow-purple-900/10"
+                className="group rounded-3xl bg-white dark:bg-[#140B06]/85 border border-stone-200 dark:border-white/10 overflow-hidden shadow-md dark:shadow-xl hover:border-[#FF5E1A]/60 transition-all duration-500 flex flex-col hover:shadow-xl dark:hover:shadow-2xl dark:hover:shadow-orange-950/30"
               >
                 {/* Browser Mockup Top Bar */}
-                <div className="flex items-center justify-between px-4 py-3 bg-slate-100 dark:bg-[#080B14]/80 border-b border-slate-200 dark:border-white/10">
+                <div className="flex items-center justify-between px-4 py-3 bg-stone-100 dark:bg-[#090402]/90 border-b border-stone-200 dark:border-white/10">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                   </div>
-                  <div className="px-3 py-0.5 rounded-md bg-white dark:bg-white/5 text-[10px] font-mono text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/5 truncate max-w-[180px]">
+                  <div className="px-3 py-0.5 rounded-md bg-white dark:bg-white/5 text-[10px] font-mono text-slate-500 dark:text-stone-400 border border-stone-200 dark:border-white/5 truncate max-w-[180px]">
                     {project.liveUrl.replace('https://', '')}
                   </div>
-                  <div className="text-[10px] font-mono text-purple-600 dark:text-purple-400">
+                  <div className="text-[10px] font-mono text-[#FF5E1A]">
                     {project.category.includes('Mobile') ? <Smartphone className="w-3.5 h-3.5" /> : <Monitor className="w-3.5 h-3.5" />}
                   </div>
                 </div>
 
                 {/* Mockup Preview Image with Hover Zoom */}
                 <div
-                  className="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-900 cursor-pointer"
+                  className="relative aspect-video overflow-hidden bg-stone-200 dark:bg-stone-900 cursor-pointer"
                   onClick={() => setSelectedProject(project)}
                 >
                   <img
@@ -125,12 +125,12 @@ export default function ProjectsSection() {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 dark:from-[#101626] via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 dark:from-[#140B06] via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
                   {/* Hover Overlay Pill */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[2px]">
                     <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 text-slate-900 text-xs font-semibold shadow-lg">
-                      <Eye className="w-3.5 h-3.5 text-purple-600" />
+                      <Eye className="w-3.5 h-3.5 text-[#FF5E1A]" />
                       View Project Details
                     </span>
                   </div>
@@ -141,23 +141,23 @@ export default function ProjectsSection() {
                   <div>
                     {/* Category & Stats pill */}
                     <div className="flex items-center justify-between mb-3">
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/20">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-orange-100 dark:bg-[#FF5E1A]/15 text-[#EA580C] dark:text-orange-300 border border-orange-200 dark:border-[#FF5E1A]/25">
                         {project.category}
                       </span>
                       {project.stats && (
-                        <span className="text-[11px] font-mono text-cyan-700 dark:text-cyan-400 font-semibold">
+                        <span className="text-[11px] font-mono text-amber-600 dark:text-amber-400 font-semibold">
                           {Object.values(project.stats)[0]}
                         </span>
                       )}
                     </div>
 
                     {/* Project Title */}
-                    <h3 className="text-lg font-bold font-display text-slate-900 dark:text-white mb-2 group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors line-clamp-1">
+                    <h3 className="text-lg font-bold font-display text-slate-900 dark:text-white mb-2 group-hover:text-[#FF5E1A] transition-colors line-clamp-1">
                       {project.title}
                     </h3>
 
                     {/* Short Description */}
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-stone-400 line-clamp-2 leading-relaxed mb-4">
                       {project.description}
                     </p>
 
@@ -166,13 +166,13 @@ export default function ProjectsSection() {
                       {project.technologies.slice(0, 4).map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/5"
+                          className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-white/5 text-slate-700 dark:text-stone-300 border border-stone-200 dark:border-white/5"
                         >
                           {tech}
                         </span>
                       ))}
                       {project.technologies.length > 4 && (
-                        <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400">
+                        <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-white/5 text-slate-500 dark:text-stone-400">
                           +{project.technologies.length - 4}
                         </span>
                       )}
@@ -180,11 +180,11 @@ export default function ProjectsSection() {
                   </div>
 
                   {/* Actions Bar */}
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-white/10">
+                  <div className="flex items-center justify-between pt-4 border-t border-stone-200 dark:border-white/10">
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="text-xs font-semibold text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 flex items-center gap-1 group-hover:underline underline-offset-4"
+                      className="text-xs font-semibold text-[#EA580C] dark:text-[#FF5E1A] hover:underline flex items-center gap-1 underline-offset-4"
                     >
                       <span>Details</span>
                       <Eye className="w-3.5 h-3.5" />
@@ -195,7 +195,7 @@ export default function ProjectsSection() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 hover:border-purple-500/50 transition-all"
+                        className="p-2 rounded-xl bg-stone-100 dark:bg-white/5 border border-stone-300 dark:border-white/10 text-slate-700 dark:text-stone-300 hover:text-[#FF5E1A] hover:border-[#FF5E1A] transition-all"
                         aria-label="View source code on GitHub"
                       >
                         <Github className="w-4 h-4" />
@@ -204,7 +204,7 @@ export default function ProjectsSection() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-cyan-600 hover:opacity-95 shadow-md shadow-purple-600/20 transition-all hover:scale-105"
+                        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white bg-[#FF5E1A] hover:bg-[#EA580C] shadow-md shadow-orange-600/20 transition-all hover:scale-105"
                         aria-label="View live project demo"
                       >
                         <span>Live</span>

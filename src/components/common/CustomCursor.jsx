@@ -73,13 +73,13 @@ export default function CustomCursor() {
 
       {/* Trailing smooth magnetic aura ring */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-purple-400/60 dark:border-cyan-400/60 backdrop-blur-[1px]"
+        className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-[#FF5E1A]/60 backdrop-blur-[1px]"
         animate={{
           x: mousePosition.x - 20,
           y: mousePosition.y - 20,
           scale: isClicked ? 0.8 : isHovered ? 1.8 : 1,
           opacity: isHovered ? 0.9 : 0.45,
-          backgroundColor: isHovered ? 'rgba(139, 92, 246, 0.15)' : 'transparent',
+          backgroundColor: isHovered ? 'rgba(255, 94, 26, 0.15)' : 'transparent',
         }}
         transition={{ type: 'spring', damping: 20, stiffness: 200, mass: 0.3 }}
         style={{

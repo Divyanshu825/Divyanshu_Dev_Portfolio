@@ -12,10 +12,10 @@ export default function ThemeToggle({ className = '' }) {
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-      className={`relative inline-flex items-center justify-center p-2.5 rounded-xl transition-all duration-300 ${
+      className={`relative inline-flex items-center justify-center p-2.5 rounded-full transition-all duration-300 ${
         isDark
-          ? 'bg-zinc-900 text-amber-300 hover:bg-zinc-800 border border-white/10 shadow-inner'
-          : 'bg-white text-purple-700 hover:bg-slate-100 border border-slate-200 shadow-sm'
+          ? 'bg-[#140B06] text-amber-300 hover:bg-[#1F110A] border border-white/15 shadow-inner'
+          : 'bg-white text-[#FF5E1A] hover:bg-stone-100 border border-stone-200 shadow-sm'
       } ${className}`}
     >
       <motion.div
@@ -29,7 +29,7 @@ export default function ThemeToggle({ className = '' }) {
         {isDark ? (
           <Sun className="w-4 h-4 sm:w-5 sm:h-5 drop-shadow-[0_0_8px_rgba(252,211,77,0.5)]" />
         ) : (
-          <Moon className="w-4 h-4 sm:w-5 sm:h-5 drop-shadow-[0_0_8px_rgba(124,58,237,0.3)]" />
+          <Moon className="w-4 h-4 sm:w-5 sm:h-5 drop-shadow-[0_0_8px_rgba(255,94,26,0.3)]" />
         )}
       </motion.div>
       <span className="sr-only">Toggle theme</span>

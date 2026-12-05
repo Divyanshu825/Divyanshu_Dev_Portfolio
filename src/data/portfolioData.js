@@ -5,7 +5,7 @@ export const personalData = {
   status: "Available for Freelance / Projects",
   headline: "Crafting Digital Experiences That Inspire.",
   subtitle: "I'm a Full Stack MERN Developer & Mobile App Developer, building scalable web applications and beautiful mobile experiences.",
-  email: "divyanshu.gupta.dev@gmail.com",
+  email: "divygupta825@gmail.com",
   whatsappNumber: "+919876543210",
   whatsappLink: "https://wa.me/919876543210?text=Hi%20Divyanshu,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project!",
   location: "New Delhi, India (Available Worldwide / Remote)",
@@ -23,10 +23,11 @@ export const personalData = {
   ],
   socials: {
     github: "https://github.com",
-    linkedin: "https://linkedin.com",
+    linkedin: "https://www.linkedin.com/in/divyanshu-gupta-771360285?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    instagram: "https://www.instagram.com/divyanshu__gupta__?fqnt=bW5iOW03OG1wZndl",
     twitter: "https://twitter.com",
     whatsapp: "https://wa.me/919876543210",
-    email: "mailto:divyanshu.gupta.dev@gmail.com"
+    email: "mailto:divygupta825@gmail.com"
   },
   aboutBio: [
     "I am an enthusiastic, detail-oriented Full Stack MERN and Mobile Application Developer with a deep passion for designing and engineering high-impact digital products. With 4+ years of hands-on experience, I bridge the gap between aesthetic 3D design and scalable backend engineering.",

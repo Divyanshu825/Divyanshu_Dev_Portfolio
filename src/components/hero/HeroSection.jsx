@@ -1,72 +1,65 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import React, { useLayoutEffect, useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  ArrowRight,
-  MessageSquare,
-  Github,
-  Linkedin,
-  Instagram,
-  ChevronDown,
-} from 'lucide-react';
-import HeroScene3D from './HeroScene3D';
-import { useTheme } from '../../context/ThemeContext';
+import { Mail, Github, Linkedin, Instagram, Code2, Server, Database, Smartphone, Figma } from 'lucide-react';
 import { personalData } from '../../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HERO_ROLES = [
-  'MERN Stack Developer',
-  'Full Stack Developer',
-  'Mobile App Developer',
-  'Creative Developer',
-];
-
-const INTRO_WORDS =
-  "I'm Divyanshu, a Full Stack MERN Developer and Mobile App Developer focused on building scalable web applications and intuitive mobile experiences.".split(
-    ' '
-  );
-
-const TECH_STRIP = ['React', 'Node.js', 'MongoDB', 'Express', 'React Native'];
-
-const FLOATING_LABELS = [
+const ORBIT_BADGES = [
   {
     name: 'React',
-    code: '01',
-    accent: '#06B6D4',
-    position: 'top-3 left-2 sm:top-6 sm:left-3 lg:top-8 lg:left-2',
-    depth: 16,
-    float: { y: -7, x: 3, rotation: -1.2, duration: 3.3 },
+    short: 'REACT',
+    bg: '#0EA5E9',
+    color: '#FFFFFF',
+    icon: Code2,
+    position: 'top-[22%] left-[8%] sm:left-[12%]',
+    depth: 18,
+    float: { y: -8, x: 3, rotation: -6, duration: 3.1 },
   },
   {
     name: 'Node.js',
-    code: '02',
-    accent: '#A1A1AA',
-    position: 'top-3 right-2 sm:top-8 sm:right-3 lg:top-10 lg:right-2',
-    depth: -20,
-    float: { y: 8, x: -3, rotation: 1.4, duration: 3.8 },
+    short: 'NODE',
+    bg: '#16A34A',
+    color: '#FFFFFF',
+    icon: Server,
+    position: 'bottom-[24%] left-[4%] sm:left-[7%]',
+    depth: -16,
+    float: { y: 8, x: -3, rotation: 5, duration: 3.6 },
   },
   {
     name: 'MongoDB',
-    code: '03',
-    accent: '#8B5CF6',
-    position: 'bottom-4 left-2 sm:bottom-8 sm:left-3 lg:bottom-12 lg:left-2',
-    depth: -14,
-    float: { y: -6, x: -3, rotation: 1.1, duration: 4.2 },
+    short: 'MONGO',
+    bg: '#059669',
+    color: '#FFFFFF',
+    icon: Database,
+    position: 'bottom-[6%] left-[24%] sm:left-[26%]',
+    depth: 14,
+    float: { y: -6, x: 4, rotation: -4, duration: 4.0 },
   },
   {
     name: 'React Native',
-    code: '04',
-    accent: '#22D3EE',
-    position: 'bottom-4 right-2 sm:bottom-6 sm:right-3 lg:bottom-10 lg:right-2',
-    depth: 22,
-    float: { y: 7, x: 3, rotation: -1.3, duration: 3.5 },
+    short: 'NATIVE',
+    bg: '#FF5E1A',
+    color: '#FFFFFF',
+    icon: Smartphone,
+    position: 'top-[42%] right-[4%] sm:right-[6%]',
+    depth: -20,
+    float: { y: 9, x: -4, rotation: 6, duration: 3.4 },
+  },
+  {
+    name: 'Figma',
+    short: 'UI/UX',
+    bg: '#1E1E1E',
+    color: '#FFFFFF',
+    icon: Figma,
+    position: 'top-[14%] right-[16%] sm:right-[14%]',
+    depth: 15,
+    float: { y: -7, x: -3, rotation: 5, duration: 3.8 },
   },
 ];
 
 export default function HeroSection() {
-  const { isDark } = useTheme();
-  const [roleIndex, setRoleIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 1024 : false
   );
@@ -77,32 +70,24 @@ export default function HeroSection() {
   );
 
   const heroRef = useRef(null);
-  const roleContainerRef = useRef(null);
-  const hasRoleMountedRef = useRef(false);
-  const sceneParallaxRef = useRef(null);
-  const labelParallaxSettersRef = useRef([]);
-  const magneticCleanupsRef = useRef([]);
+  const badgeParallaxRef = useRef([]);
+  const boltParallaxRef = useRef(null);
+  const avatarParallaxRef = useRef(null);
 
   useEffect(() => {
     const mobileQuery = window.matchMedia('(max-width: 1023px)');
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
     const updateMobile = () => setIsMobile(mobileQuery.matches);
     const updateMotion = () => setReducedMotion(motionQuery.matches);
 
     updateMobile();
     updateMotion();
-
     mobileQuery.addEventListener('change', updateMobile);
     motionQuery.addEventListener('change', updateMotion);
     return () => {
       mobileQuery.removeEventListener('change', updateMobile);
       motionQuery.removeEventListener('change', updateMotion);
     };
-  }, []);
-
-  const handleRegisterSceneParallax = useCallback((fn) => {
-    sceneParallaxRef.current = fn;
   }, []);
 
   useLayoutEffect(() => {
@@ -124,20 +109,16 @@ export default function HeroSection() {
           if (reduceMotion) {
             gsap.set(
               [
-                '.hero-bg-grid',
-                '.hero-tech-lines',
-                '.hero-badge',
-                '.hero-line-inner',
-                '.hero-role-row',
-                '.hero-sub-word',
-                '.hero-divider',
-                '.hero-strip-item',
-                '.hero-cta-item',
-                '.hero-social-label',
-                '.hero-social-item',
-                '.hero-visual-stage',
-                '.hero-label-wrap',
-                '.hero-scroll-cue-inner',
+                '.hero-intro-line',
+                '.hero-main-title',
+                '.hero-sub-copy',
+                '.hero-cta-row',
+                '.hero-divider-line',
+                '.hero-quote-card',
+                '.hero-orbit-ring',
+                '.hero-avatar-figure',
+                '.hero-orbit-badge-wrap',
+                '.hero-bolt-accent',
               ],
               { opacity: 1, scaleX: 1, clearProps: 'transform' }
             );
@@ -145,435 +126,208 @@ export default function HeroSection() {
           }
 
           /* ---------------------------------------------------------------- */
-          /* 1. MASTER EDITORIAL ENTRANCE TIMELINE                            */
+          /* 1. MASTER GSAP HERO ENTRANCE TIMELINE                            */
           /* ---------------------------------------------------------------- */
-          const masterTl = gsap.timeline({
-            delay: 0.72,
-            defaults: { ease: 'power4.out' },
+          const tl = gsap.timeline({
+            delay: 0.62,
+            defaults: { ease: 'power3.out' },
           });
 
-          // Technical hairline grid & studio registration lines
-          masterTl.fromTo(
-            '.hero-bg-grid',
-            { opacity: 0 },
-            { opacity: 1, duration: 1.0, ease: 'power2.out' },
+          tl.fromTo(
+            '.hero-intro-line',
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.55 },
             0
-          );
-          masterTl.fromTo(
-            '.hero-tech-lines',
-            { opacity: 0 },
-            { opacity: 1, duration: 0.9, ease: 'power2.out' },
-            0.1
-          );
-
-          // Availability indicator
-          masterTl.fromTo(
-            '.hero-badge',
-            { opacity: 0, y: 18 },
-            { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
-            0.12
-          );
-
-          // Custom SplitText-style line-by-line heading reveal
-          masterTl.fromTo(
-            '.hero-line-inner',
-            { yPercent: 112, opacity: 0, rotateX: 10 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              rotateX: 0,
-              duration: 0.88,
-              stagger: 0.13,
-              ease: 'power4.out',
-            },
-            0.22
-          );
-
-          // Animated professional role row
-          masterTl.fromTo(
-            '.hero-role-row',
-            { opacity: 0, y: 14 },
-            { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' },
-            0.52
-          );
-
-          // Introduction staggered word reveal
-          masterTl.fromTo(
-            '.hero-sub-word',
-            { opacity: 0, y: 14 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.5,
-              stagger: 0.015,
-              ease: 'power3.out',
-            },
-            0.56
-          );
-
-          // CTA buttons entrance
-          masterTl.fromTo(
-            '.hero-cta-item',
-            { opacity: 0, y: 20, scale: 0.92 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.6,
-              stagger: 0.12,
-              ease: 'power3.out',
-            },
-            0.76
-          );
-
-          // Thin horizontal divider & compact tech strip
-          masterTl.fromTo(
-            '.hero-divider',
-            { scaleX: 0, opacity: 0 },
-            { scaleX: 1, opacity: 1, duration: 0.7, ease: 'power3.inOut' },
-            0.86
-          );
-          masterTl.fromTo(
-            '.hero-strip-item',
-            { opacity: 0, y: 10 },
-            { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out' },
-            0.94
-          );
-
-          // Social links staggered entrance
-          masterTl.fromTo(
-            '.hero-social-label',
-            { opacity: 0, x: -10 },
-            { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' },
-            1.02
-          );
-          masterTl.fromTo(
-            '.hero-social-item',
-            { opacity: 0, y: 12, scale: 0.88 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.48,
-              stagger: 0.09,
-              ease: 'back.out(1.4)',
-            },
-            1.06
-          );
-
-          // 3D visual smooth entrance
-          masterTl.fromTo(
-            '.hero-visual-stage',
-            {
-              opacity: 0,
-              scale: 0.86,
-              rotationY: 12,
-              rotationX: -5,
-              transformPerspective: 1100,
-            },
-            {
-              opacity: 1,
-              scale: 1,
-              rotationY: 0,
-              rotationX: 0,
-              duration: 1.15,
-              ease: 'power3.out',
-            },
-            0.25
-          );
-
-          // Independent floating technology labels entrance
-          masterTl.fromTo(
-            '.hero-label-wrap',
-            { opacity: 0, scale: 0.8, y: 16 },
-            {
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              duration: 0.6,
-              stagger: 0.1,
-              ease: 'back.out(1.4)',
-            },
-            0.68
-          );
-
-          // Scroll cue entrance
-          masterTl.fromTo(
-            '.hero-scroll-cue-inner',
-            { opacity: 0, y: 12 },
-            { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' },
-            1.15
-          );
+          )
+            .fromTo(
+              '.hero-main-title',
+              { opacity: 0, y: 28 },
+              { opacity: 1, y: 0, duration: 0.78, ease: 'power4.out' },
+              0.1
+            )
+            .fromTo(
+              '.hero-sub-copy',
+              { opacity: 0, y: 16 },
+              { opacity: 1, y: 0, duration: 0.6 },
+              0.24
+            )
+            .fromTo(
+              '.hero-cta-row',
+              { opacity: 0, y: 16 },
+              { opacity: 1, y: 0, duration: 0.55 },
+              0.36
+            )
+            .fromTo(
+              '.hero-divider-line',
+              { scaleX: 0, opacity: 0 },
+              { scaleX: 1, opacity: 1, duration: 0.7, ease: 'power2.inOut' },
+              0.45
+            )
+            .fromTo(
+              '.hero-quote-card',
+              { opacity: 0, y: 24, scale: 0.96 },
+              { opacity: 1, y: 0, scale: 1, duration: 0.7 },
+              0.52
+            )
+            .fromTo(
+              '.hero-orbit-ring',
+              { opacity: 0, scale: 0.8 },
+              { opacity: 1, scale: 1, duration: 0.9, stagger: 0.1, ease: 'power3.out' },
+              0.18
+            )
+            .fromTo(
+              '.hero-avatar-figure',
+              { opacity: 0, y: 36, scale: 0.94 },
+              { opacity: 1, y: 0, scale: 1, duration: 0.95, ease: 'power3.out' },
+              0.24
+            )
+            .fromTo(
+              '.hero-orbit-badge-wrap',
+              { opacity: 0, scale: 0.65, y: 16 },
+              { opacity: 1, scale: 1, y: 0, duration: 0.6, stagger: 0.09, ease: 'back.out(1.6)' },
+              0.55
+            )
+            .fromTo(
+              '.hero-bolt-accent',
+              { opacity: 0, scale: 0.7, rotation: -12 },
+              { opacity: 1, scale: 1, rotation: 0, duration: 0.8, ease: 'back.out(1.4)' },
+              0.42
+            );
 
           /* ---------------------------------------------------------------- */
-          /* 2. CONTINUOUS AMBIENT & INDEPENDENT FLOAT ANIMATIONS             */
+          /* 2. CONTINUOUS FLOATING & ORBITAL ANIMATIONS                      */
           /* ---------------------------------------------------------------- */
 
-          // Green availability dot ping
-          gsap.fromTo(
-            '.hero-status-ping',
-            { scale: 1, opacity: 0.8 },
-            {
-              scale: 2.3,
-              opacity: 0,
-              duration: 1.6,
-              ease: 'power2.out',
-              repeat: -1,
-            }
-          );
-
-          // Scroll dot bounce
-          gsap.to('.hero-scroll-dot', {
-            y: 7,
-            duration: 0.9,
+          // Subtle avatar breathing float
+          gsap.to('.hero-avatar-float', {
+            y: -8,
+            duration: 3.4,
             ease: 'sine.inOut',
             repeat: -1,
             yoyo: true,
           });
 
-          // Independent floating technology labels
-          const labelCards = gsap.utils.toArray('.hero-label-card');
-          labelCards.forEach((card, i) => {
-            const cfg = FLOATING_LABELS[i]?.float;
+          // Subtle ring rotation
+          gsap.to('.hero-orbit-ring-spin', {
+            rotation: 360,
+            duration: 45,
+            ease: 'none',
+            repeat: -1,
+          });
+
+          // Independent floating tech badges
+          gsap.utils.toArray('.hero-orbit-badge-card').forEach((card, i) => {
+            const cfg = ORBIT_BADGES[i]?.float;
             if (!cfg) return;
             gsap.to(card, {
               y: cfg.y,
-              x: isDesktop ? cfg.x : cfg.x * 0.5,
-              rotation: isDesktop ? cfg.rotation : 0,
+              x: isDesktop ? cfg.x : cfg.x * 0.4,
+              rotation: cfg.rotation,
               duration: cfg.duration,
               ease: 'sine.inOut',
               repeat: -1,
               yoyo: true,
-              delay: i * 0.28,
+              delay: i * 0.22,
             });
           });
 
+          // Glossy lightning bolt float
+          gsap.to('.hero-bolt-float', {
+            y: -12,
+            rotation: 4,
+            duration: 3.2,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+          });
+
           /* ---------------------------------------------------------------- */
-          /* 3. DESKTOP MOUSE PARALLAX & MAGNETIC CTA BUTTONS                 */
+          /* 3. DESKTOP MOUSE PARALLAX                                        */
           /* ---------------------------------------------------------------- */
-          labelParallaxSettersRef.current = [];
-          magneticCleanupsRef.current = [];
+          badgeParallaxRef.current = [];
+          boltParallaxRef.current = null;
+          avatarParallaxRef.current = null;
 
           if (isDesktop) {
-            const labelWraps = gsap.utils.toArray('.hero-label-wrap');
-            labelParallaxSettersRef.current = labelWraps.map((wrap, idx) => ({
-              depth: FLOATING_LABELS[idx]?.depth || 14,
-              xTo: gsap.quickTo(wrap, 'x', { duration: 0.65, ease: 'power3.out' }),
-              yTo: gsap.quickTo(wrap, 'y', { duration: 0.65, ease: 'power3.out' }),
-            }));
+            badgeParallaxRef.current = gsap.utils
+              .toArray('.hero-orbit-badge-wrap')
+              .map((el, idx) => ({
+                depth: ORBIT_BADGES[idx]?.depth || 16,
+                xTo: gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' }),
+                yTo: gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' }),
+              }));
 
-            const magneticButtons = gsap.utils.toArray('.hero-magnetic-btn');
-            magneticButtons.forEach((btn) => {
-              const xTo = gsap.quickTo(btn, 'x', { duration: 0.45, ease: 'power3.out' });
-              const yTo = gsap.quickTo(btn, 'y', { duration: 0.45, ease: 'power3.out' });
-              const inner = btn.querySelector('.hero-magnetic-inner');
-              const innerXTo = inner
-                ? gsap.quickTo(inner, 'x', { duration: 0.45, ease: 'power3.out' })
-                : null;
-              const innerYTo = inner
-                ? gsap.quickTo(inner, 'y', { duration: 0.45, ease: 'power3.out' })
-                : null;
-              const shine = btn.querySelector('.hero-cta-shine');
-
-              const onMove = (e) => {
-                const rect = btn.getBoundingClientRect();
-                const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-                const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-                xTo(dx * 13);
-                yTo(dy * 9);
-                innerXTo?.(dx * 4);
-                innerYTo?.(dy * 3);
+            const avatarEl = heroEl.querySelector('.hero-avatar-figure');
+            if (avatarEl) {
+              avatarParallaxRef.current = {
+                xTo: gsap.quickTo(avatarEl, 'x', { duration: 0.8, ease: 'power3.out' }),
+                yTo: gsap.quickTo(avatarEl, 'y', { duration: 0.8, ease: 'power3.out' }),
               };
+            }
 
-              const onEnter = () => {
-                gsap.to(btn, { scale: 1.025, duration: 0.3, ease: 'power2.out' });
-                if (shine) {
-                  gsap.fromTo(
-                    shine,
-                    { xPercent: -120 },
-                    { xPercent: 220, duration: 0.7, ease: 'power2.inOut' }
-                  );
-                }
+            const boltEl = heroEl.querySelector('.hero-bolt-accent');
+            if (boltEl) {
+              boltParallaxRef.current = {
+                xTo: gsap.quickTo(boltEl, 'x', { duration: 0.7, ease: 'power3.out' }),
+                yTo: gsap.quickTo(boltEl, 'y', { duration: 0.7, ease: 'power3.out' }),
               };
-
-              const onLeave = () => {
-                xTo(0);
-                yTo(0);
-                innerXTo?.(0);
-                innerYTo?.(0);
-                gsap.to(btn, { scale: 1, duration: 0.4, ease: 'elastic.out(1, 0.55)' });
-              };
-
-              btn.addEventListener('mousemove', onMove);
-              btn.addEventListener('mouseenter', onEnter);
-              btn.addEventListener('mouseleave', onLeave);
-              magneticCleanupsRef.current.push(() => {
-                btn.removeEventListener('mousemove', onMove);
-                btn.removeEventListener('mouseenter', onEnter);
-                btn.removeEventListener('mouseleave', onLeave);
-              });
-            });
+            }
           }
 
           /* ---------------------------------------------------------------- */
-          /* 4. SCROLLTRIGGER PARALLAX & SMOOTH TRANSITION                    */
+          /* 4. SCROLLTRIGGER PARALLAX                                        */
           /* ---------------------------------------------------------------- */
-          const scrollTl = gsap.timeline({
+          gsap.to('.hero-scroll-layer', {
+            y: isDesktop ? -40 : -18,
+            opacity: 0.3,
+            ease: 'none',
             scrollTrigger: {
               trigger: heroEl,
               start: 'top top',
               end: 'bottom top',
-              scrub: isDesktop ? 0.85 : 0.6,
+              scrub: 0.75,
               invalidateOnRefresh: true,
             },
           });
-
-          scrollTl
-            .to(
-              '.hero-content-parallax',
-              {
-                y: isDesktop ? -60 : -28,
-                opacity: 0.25,
-                ease: 'none',
-              },
-              0
-            )
-            .to(
-              '.hero-visual-parallax',
-              {
-                y: isDesktop ? -105 : -36,
-                scale: 0.94,
-                opacity: 0.35,
-                ease: 'none',
-              },
-              0
-            )
-            .to(
-              '.hero-bg-grid',
-              {
-                y: isDesktop ? 55 : 20,
-                ease: 'none',
-              },
-              0
-            )
-            .to(
-              '.hero-scroll-cue',
-              {
-                opacity: 0,
-                y: 12,
-                duration: 0.25,
-                ease: 'none',
-              },
-              0
-            );
         }
       );
     }, heroRef);
 
     return () => {
-      magneticCleanupsRef.current.forEach((fn) => fn());
-      magneticCleanupsRef.current = [];
-      labelParallaxSettersRef.current = [];
+      badgeParallaxRef.current = [];
+      boltParallaxRef.current = null;
+      avatarParallaxRef.current = null;
       mm.revert();
       ctx.revert();
     };
   }, []);
 
-  // Animated professional role cycling via GSAP
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (reducedMotion || !roleContainerRef.current) {
-        setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
-        return;
-      }
-
-      const chars = roleContainerRef.current.querySelectorAll('.hero-role-char');
-      if (!chars.length) {
-        setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
-        return;
-      }
-
-      gsap.to(chars, {
-        y: -12,
-        opacity: 0,
-        duration: 0.22,
-        stagger: 0.012,
-        ease: 'power2.in',
-        onComplete: () => {
-          setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
-        },
-      });
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, [reducedMotion]);
-
-  useLayoutEffect(() => {
-    if (!hasRoleMountedRef.current) {
-      hasRoleMountedRef.current = true;
-      return;
-    }
-    if (reducedMotion || !roleContainerRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.hero-role-char',
-        { y: 14, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.4,
-          stagger: 0.016,
-          ease: 'power3.out',
-        }
-      );
-    }, roleContainerRef);
-
-    return () => ctx.revert();
-  }, [roleIndex, reducedMotion]);
-
-  const handleSectionMouseMove = (e) => {
+  const handleMouseMove = (e) => {
     if (reducedMotion || isMobile) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
 
-    sceneParallaxRef.current?.(nx, ny);
-
-    labelParallaxSettersRef.current.forEach(({ depth, xTo, yTo }) => {
+    badgeParallaxRef.current.forEach(({ depth, xTo, yTo }) => {
       xTo(nx * depth);
       yTo(ny * depth * 0.75);
     });
+    avatarParallaxRef.current?.xTo(nx * 10);
+    avatarParallaxRef.current?.yTo(ny * 6);
+    boltParallaxRef.current?.xTo(nx * -18);
+    boltParallaxRef.current?.yTo(ny * -14);
   };
 
-  const handleSectionMouseLeave = () => {
+  const handleMouseLeave = () => {
     if (reducedMotion || isMobile) return;
-    sceneParallaxRef.current?.(0, 0);
-
-    labelParallaxSettersRef.current.forEach(({ xTo, yTo }) => {
+    badgeParallaxRef.current.forEach(({ xTo, yTo }) => {
       xTo(0);
       yTo(0);
     });
-  };
-
-  const handleLabelEnter = (e) => {
-    if (reducedMotion) return;
-    gsap.to(e.currentTarget, { scale: 1.07, duration: 0.28, ease: 'power3.out' });
-  };
-
-  const handleLabelLeave = (e) => {
-    if (reducedMotion) return;
-    gsap.to(e.currentTarget, { scale: 1, duration: 0.4, ease: 'elastic.out(1, 0.55)' });
-  };
-
-  const handleSocialEnter = (e) => {
-    if (reducedMotion) return;
-    gsap.to(e.currentTarget, { y: -3, scale: 1.07, duration: 0.22, ease: 'power2.out' });
-  };
-
-  const handleSocialLeave = (e) => {
-    if (reducedMotion) return;
-    gsap.to(e.currentTarget, { y: 0, scale: 1, duration: 0.3, ease: 'power3.out' });
+    avatarParallaxRef.current?.xTo(0);
+    avatarParallaxRef.current?.yTo(0);
+    boltParallaxRef.current?.xTo(0);
+    boltParallaxRef.current?.yTo(0);
   };
 
   const scrollToSection = (e, selector) => {
@@ -584,262 +338,200 @@ export default function HeroSection() {
     }
   };
 
-  const socialLinks = [
-    {
-      label: 'GitHub',
-      href: personalData.socials?.github || 'https://github.com',
-      icon: Github,
-    },
-    {
-      label: 'LinkedIn',
-      href: personalData.socials?.linkedin || 'https://linkedin.com',
-      icon: Linkedin,
-    },
-    {
-      label: 'Instagram',
-      href: personalData.socials?.instagram || 'https://instagram.com',
-      icon: Instagram,
-    },
-  ];
-
-  const currentRoleText = HERO_ROLES[roleIndex];
-
   return (
     <section
       id="home"
       ref={heroRef}
-      onMouseMove={handleSectionMouseMove}
-      onMouseLeave={handleSectionMouseLeave}
-      className="relative min-h-[92vh] lg:min-h-screen flex flex-col justify-center pt-24 pb-16 sm:pt-28 lg:pb-24 overflow-hidden bg-[#F8F8FA] dark:bg-[#000000] text-[#111827] dark:text-[#FFFFFF] transition-colors duration-300"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative min-h-[92vh] lg:min-h-screen flex items-center pt-24 pb-10 sm:pt-28 lg:pb-0 overflow-hidden bg-[#FAF8F6] dark:bg-[#090402] text-slate-900 dark:text-white transition-colors duration-300"
     >
-      {/* Subtle Monochrome Technical Grid (Pure Black #000000 in Dark Mode, #F8F8FA in Light Mode) */}
-      <div className="hero-bg-grid absolute inset-0 pointer-events-none will-change-transform">
-        <div className="w-full h-full bg-grid-pattern opacity-80 dark:opacity-75 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_82%)]" />
+      {/* Warm Atmospheric Studio Lighting Glows (Matching Screenshot's Warm Orange/Espresso Vibe) */}
+      <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#FF5E1A]/20 dark:bg-[#FF5E1A]/25 blur-[95px] pointer-events-none" />
+      <div className="absolute top-1/4 right-1/4 w-[480px] h-[480px] rounded-full bg-[#FF5E1A]/10 dark:bg-[#C2410C]/20 blur-[140px] pointer-events-none" />
+
+      {/* Top-Right 3D Glossy Orange Lightning Bolt Accent */}
+      <div className="hero-bolt-accent hidden sm:block absolute top-16 sm:top-20 -right-8 lg:right-4 z-20 pointer-events-none will-change-transform">
+        <div className="hero-bolt-float">
+          <svg
+            width="138"
+            height="190"
+            viewBox="0 0 120 170"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="drop-shadow-[0_18px_36px_rgba(255,94,26,0.45)]"
+          >
+            <defs>
+              <linearGradient id="boltGrad" x1="10" y1="10" x2="105" y2="160" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FF9F6E" />
+                <stop offset="45%" stopColor="#FF5E1A" />
+                <stop offset="100%" stopColor="#B91C1C" />
+              </linearGradient>
+              <linearGradient id="boltEdge" x1="0" y1="0" x2="120" y2="170" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFF7ED" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#FF5E1A" stopOpacity="0.2" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M74 6L16 92H56L44 164L106 74H64L74 6Z"
+              fill="url(#boltGrad)"
+              stroke="url(#boltEdge)"
+              strokeWidth="2.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M70 18L28 84H56"
+              stroke="rgba(255,255,255,0.6)"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
       </div>
 
-      {/* Subtle Editorial Technical Line Details & Registration Marks */}
-      <div className="hero-tech-lines absolute inset-0 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="hidden lg:block absolute top-24 left-8 text-[10px] font-mono tracking-[0.22em] text-slate-400 dark:text-zinc-600 uppercase">
-          00 // STUDIO PORTFOLIO
-        </div>
-        <div className="hidden lg:block absolute top-24 right-8 text-[10px] font-mono tracking-[0.22em] text-slate-400 dark:text-zinc-600 uppercase">
-          MERN · NATIVE · 3D
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-          {/* LEFT SECTION: ASYMMETRIC EDITORIAL CONTENT (6 cols) */}
-          <div className="hero-content-parallax lg:col-span-6 flex flex-col justify-center text-left order-1 will-change-transform">
-            {/* 1. Availability Indicator */}
-            <div className="hero-badge mb-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/15 shadow-sm dark:shadow-none">
-                <span className="relative flex h-2 w-2 items-center justify-center">
-                  <span className="hero-status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span className="text-[10.5px] font-mono font-semibold tracking-[0.16em] uppercase text-slate-700 dark:text-zinc-300">
-                  AVAILABLE FOR NEW OPPORTUNITIES
-                </span>
-              </div>
-            </div>
-
-            {/* 2. Large Oversized Editorial Typography */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[4.35rem] font-extrabold font-display tracking-[-0.035em] leading-[1.04] text-[#111827] dark:text-[#FFFFFF] mb-5">
-              <span className="block overflow-hidden pb-1">
-                <span className="hero-line-inner block will-change-transform">
-                  I Build <span className="text-cyan-600 dark:text-cyan-400">Digital</span>
-                </span>
-              </span>
-              <span className="block overflow-hidden pb-1">
-                <span className="hero-line-inner block will-change-transform">
-                  Products That
-                </span>
-              </span>
-              <span className="block overflow-hidden pb-1.5">
-                <span className="hero-line-inner block will-change-transform">
-                  Make A <span className="text-violet-600 dark:text-violet-400">Difference.</span>
-                </span>
-              </span>
-            </h1>
-
-            {/* 3. Animated Professional Role Indicator */}
-            <div className="hero-role-row flex items-center gap-3 mb-5 min-h-[2rem]">
-              <span className="text-xs font-mono uppercase tracking-[0.18em] text-slate-400 dark:text-zinc-500">
-                Role /
-              </span>
-              <div
-                ref={roleContainerRef}
-                className="relative flex items-center overflow-hidden py-0.5"
-                aria-live="polite"
-              >
-                <span className="text-sm sm:text-base font-mono font-semibold text-cyan-700 dark:text-cyan-400 tracking-wide">
-                  {currentRoleText.split('').map((char, cIdx) => (
-                    <span
-                      key={`${roleIndex}-${cIdx}`}
-                      className="hero-role-char inline-block will-change-transform"
-                    >
-                      {char === ' ' ? '\u00A0' : char}
-                    </span>
-                  ))}
-                </span>
-              </div>
-            </div>
-
-            {/* 4. Professional Introduction */}
-            <p className="text-base sm:text-[17px] text-slate-600 dark:text-zinc-400 max-w-xl leading-[1.68] mb-8">
-              {INTRO_WORDS.map((word, wIdx) => (
-                <span key={wIdx} className="inline-block overflow-hidden align-bottom mr-[0.27em]">
-                  <span className="hero-sub-word inline-block will-change-transform">
-                    {word}
-                  </span>
-                </span>
-              ))}
+      {/* Main Content Container */}
+      <div className="hero-scroll-layer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+          {/* LEFT COLUMN: Editorial Text, CTAs & Glass Quote Card (6 cols) */}
+          <div className="lg:col-span-6 flex flex-col items-start text-left pb-4 lg:pb-12">
+            {/* Greeting */}
+            <p className="hero-intro-line text-sm sm:text-base font-medium text-slate-700 dark:text-stone-300 mb-2">
+              Hey, I am{' '}
+              <span className="text-[#FF5E1A] font-semibold">Divyanshu</span>
             </p>
 
-            {/* 5. Premium Magnetic CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-8">
-              <div className="hero-cta-item">
-                <div className="hero-magnetic-btn inline-block will-change-transform">
-                  <a
-                    href="#projects"
-                    onClick={(e) => scrollToSection(e, '#projects')}
-                    className="group relative inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-xl font-semibold text-xs sm:text-sm bg-[#111827] dark:bg-[#FFFFFF] text-white dark:text-[#000000] hover:bg-zinc-800 dark:hover:bg-zinc-200 shadow-lg shadow-slate-900/10 dark:shadow-white/5 transition-colors duration-300 overflow-hidden"
-                  >
-                    <span className="hero-cta-shine absolute inset-y-0 left-0 w-1/2 -translate-x-[120%] bg-gradient-to-r from-transparent via-white/25 dark:via-black/15 to-transparent skew-x-[-20deg] pointer-events-none" />
-                    <span className="hero-magnetic-inner relative z-10 inline-flex items-center gap-2.5">
-                      <span>Explore Selected Work</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </a>
-                </div>
-              </div>
+            {/* Clean Display Heading */}
+            <h1 className="hero-main-title text-4xl sm:text-5xl xl:text-[3.75rem] font-display font-semibold tracking-[-0.025em] leading-[1.08] text-slate-900 dark:text-white mb-4">
+              Web &amp; Mobile
+              <br />
+              Developer
+            </h1>
 
-              <div className="hero-cta-item">
-                <div className="hero-magnetic-btn inline-block will-change-transform">
-                  <a
-                    href="#contact"
-                    onClick={(e) => scrollToSection(e, '#contact')}
-                    className="group inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-900 dark:text-white bg-white dark:bg-zinc-950 border border-slate-300 dark:border-white/20 hover:border-violet-600 dark:hover:border-cyan-400 shadow-sm dark:shadow-none transition-colors duration-300"
-                  >
-                    <span className="hero-magnetic-inner inline-flex items-center gap-2.5">
-                      <MessageSquare className="w-4 h-4 text-violet-600 dark:text-cyan-400 group-hover:scale-110 transition-transform" />
-                      <span>Let&apos;s Connect</span>
-                    </span>
-                  </a>
-                </div>
-              </div>
+            {/* Subtitle */}
+            <p className="hero-sub-copy text-xs sm:text-sm text-slate-600 dark:text-stone-400 max-w-md leading-relaxed mb-7">
+              Full Stack MERN &amp; React Native Developer crafting fast, scalable web applications and intuitive mobile experiences.
+            </p>
+
+            {/* Primary Pill CTA + Circular Icon Buttons */}
+            <div className="hero-cta-row flex flex-wrap items-center gap-3 mb-7">
+              <a
+                href="#contact"
+                onClick={(e) => scrollToSection(e, '#contact')}
+                className="px-7 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#FF5E1A] hover:bg-[#EA580C] shadow-lg shadow-orange-600/30 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+              >
+                Hire me
+              </a>
+
+              <a
+                href="#contact"
+                onClick={(e) => scrollToSection(e, '#contact')}
+                aria-label="Send email or message"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-stone-300 dark:border-white/25 bg-white/80 dark:bg-white/[0.04] hover:border-[#FF5E1A] text-slate-800 dark:text-white hover:text-[#FF5E1A] flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Mail className="w-4 h-4" />
+              </a>
+
+              <a
+                href={personalData.socials?.github || 'https://github.com'}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-stone-300 dark:border-white/20 bg-white/80 dark:bg-white/[0.04] hover:border-[#FF5E1A] text-slate-700 dark:text-stone-300 hover:text-[#FF5E1A] flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+
+              <a
+                href={personalData.socials?.linkedin || 'https://linkedin.com'}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-stone-300 dark:border-white/20 bg-white/80 dark:bg-white/[0.04] hover:border-[#FF5E1A] text-slate-700 dark:text-stone-300 hover:text-[#FF5E1A] flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+
+              <a
+                href={personalData.socials?.instagram || 'https://instagram.com'}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-stone-300 dark:border-white/20 bg-white/80 dark:bg-white/[0.04] hover:border-[#FF5E1A] text-slate-700 dark:text-stone-300 hover:text-[#FF5E1A] flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
             </div>
 
             {/* Thin Horizontal Divider */}
-            <div className="hero-divider h-px w-full bg-slate-200 dark:bg-white/10 mb-5 origin-left" />
+            <div className="hero-divider-line h-px w-full max-w-md bg-stone-200 dark:bg-white/15 mb-7 origin-left" />
 
-            {/* Compact Technology Strip & Social Links */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-              {/* Compact Tech Strip */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                {TECH_STRIP.map((tech, idx) => (
-                  <React.Fragment key={tech}>
-                    <span className="hero-strip-item text-xs font-mono font-medium text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-white transition-colors">
-                      {tech}
-                    </span>
-                    {idx < TECH_STRIP.length - 1 && (
-                      <span className="hero-strip-item text-slate-300 dark:text-zinc-700 text-xs select-none">
-                        /
-                      </span>
-                    )}
-                  </React.Fragment>
-                ))}
+            {/* Frosted Glassmorphism Quote / Engineering Card (Matching Screenshot) */}
+            <div className="hero-quote-card relative max-w-sm rounded-2xl bg-white/85 dark:bg-white/[0.06] border border-stone-200 dark:border-white/15 backdrop-blur-xl p-5 sm:p-6 shadow-xl dark:shadow-black/40">
+              <div className="text-4xl font-display font-bold leading-none text-[#FF5E1A] dark:text-white mb-2 select-none">
+                &ldquo;
               </div>
-
-              {/* Minimal Social Links (GitHub, LinkedIn, Instagram) */}
-              <div className="flex items-center gap-2.5 shrink-0">
-                <span className="hero-social-label text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500 mr-1">
-                  Social
+              <p className="text-xs sm:text-[13px] text-slate-700 dark:text-stone-200 leading-relaxed mb-4">
+                Transforming complex ideas into scalable MERN web platforms and seamless React Native mobile apps with clean architecture.
+              </p>
+              <div className="flex items-center justify-between pt-3 border-t border-stone-200 dark:border-white/10">
+                <span className="text-[11px] font-mono text-slate-500 dark:text-stone-400">
+                  MERN · React Native · APIs
                 </span>
-                {socialLinks.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={item.label}
-                      title={item.label}
-                      onMouseEnter={handleSocialEnter}
-                      onMouseLeave={handleSocialLeave}
-                      className="hero-social-item p-2 rounded-lg bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-zinc-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:border-cyan-500/60 shadow-sm dark:shadow-none transition-colors duration-200 will-change-transform"
-                    >
-                      <Icon className="w-4 h-4" />
-                    </a>
-                  );
-                })}
+                <a
+                  href="#projects"
+                  onClick={(e) => scrollToSection(e, '#projects')}
+                  className="text-[11px] font-semibold text-[#FF5E1A] hover:underline underline-offset-4"
+                >
+                  View Projects &rarr;
+                </a>
               </div>
             </div>
           </div>
 
-          {/* RIGHT SECTION: MONOCHROME STUDIO 3D DEVELOPER WORKSPACE (6 cols) */}
-          <div className="hero-visual-parallax lg:col-span-6 relative h-[360px] sm:h-[450px] lg:h-[550px] w-full order-2 will-change-transform">
-            <div className="hero-visual-stage relative w-full h-full flex items-center justify-center will-change-transform">
-              {/* Ultra-subtle neutral lighting halo strictly behind 3D laptop (no multicolor gradients) */}
-              <div className="absolute inset-16 rounded-full bg-slate-300/20 dark:bg-white/[0.03] blur-3xl pointer-events-none" />
+          {/* RIGHT COLUMN: 3D Avatar + Concentric Orbital Rings + Floating Tech Badges (6 cols) */}
+          <div className="lg:col-span-6 relative h-[390px] sm:h-[480px] lg:h-[580px] flex items-end justify-center">
+            {/* Concentric Orbital Circular Rings */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="hero-orbit-ring hero-orbit-ring-spin w-[290px] h-[290px] sm:w-[370px] sm:h-[370px] lg:w-[440px] lg:h-[440px] rounded-full border border-dashed border-stone-300/80 dark:border-white/15" />
+              <div className="hero-orbit-ring absolute w-[225px] h-[225px] sm:w-[290px] sm:h-[290px] lg:w-[345px] lg:h-[345px] rounded-full border border-stone-300/70 dark:border-white/15" />
+              <div className="hero-orbit-ring absolute w-[160px] h-[160px] sm:w-[210px] sm:h-[210px] lg:w-[250px] lg:h-[250px] rounded-full border border-[#FF5E1A]/30 dark:border-[#FF5E1A]/35" />
+            </div>
 
-              {/* 3D Canvas Viewport */}
-              <div className="w-full h-full relative z-10">
-                <HeroScene3D
-                  isDark={isDark}
-                  isMobile={isMobile}
-                  reducedMotion={reducedMotion}
-                  onRegisterParallax={handleRegisterSceneParallax}
-                />
-              </div>
+            {/* Warm Center Glow Behind 3D Avatar */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-[#FF5E1A]/20 dark:bg-[#FF5E1A]/25 blur-[75px] pointer-events-none" />
 
-              {/* Floating Technology Labels */}
-              {FLOATING_LABELS.map((label) => (
+            {/* 3D Stylized Developer Character Cutout */}
+            <div className="hero-avatar-figure relative z-10 w-[290px] sm:w-[360px] lg:w-[430px] max-w-full flex items-end justify-center will-change-transform">
+              <img
+                src="/hero-developer-3d.png"
+                alt="Divyanshu Gupta 3D Developer Avatar"
+                className="hero-avatar-float w-full h-auto object-contain select-none drop-shadow-[0_24px_45px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)] will-change-transform"
+              />
+            </div>
+
+            {/* Floating Glossy Tech Badges Positioned Along the Orbital Rings */}
+            {ORBIT_BADGES.map((badge) => {
+              const Icon = badge.icon;
+              return (
                 <div
-                  key={label.name}
-                  className={`hero-label-wrap absolute ${label.position} z-20 will-change-transform`}
+                  key={badge.name}
+                  className={`hero-orbit-badge-wrap absolute ${badge.position} z-20 will-change-transform`}
                 >
                   <div
-                    onMouseEnter={handleLabelEnter}
-                    onMouseLeave={handleLabelLeave}
-                    className="hero-label-card cursor-default flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-white/90 dark:bg-zinc-950/85 backdrop-blur-md border border-slate-200 dark:border-white/15 hover:border-cyan-500/60 dark:hover:border-cyan-400/50 shadow-sm dark:shadow-[0_12px_30px_rgba(0,0,0,0.65)] transition-colors duration-200 will-change-transform"
+                    title={badge.name}
+                    className="hero-orbit-badge-card flex items-center gap-2 px-2.5 py-2 sm:px-3 sm:py-2 rounded-xl shadow-xl border border-white/25 backdrop-blur-md cursor-default transition-transform hover:scale-110 will-change-transform"
+                    style={{ backgroundColor: badge.bg, color: badge.color }}
                   >
-                    <span className="text-[10px] font-mono text-slate-400 dark:text-zinc-500">
-                      {label.code}
-                    </span>
-                    <span
-                      className="w-2 h-2 rounded-full shrink-0"
-                      style={{ backgroundColor: label.accent }}
-                    />
-                    <span className="text-[11px] sm:text-xs font-semibold tracking-tight text-slate-900 dark:text-white">
-                      {label.name}
+                    <Icon className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" />
+                    <span className="text-[10px] sm:text-[11px] font-bold tracking-wider">
+                      {badge.short}
                     </span>
                   </div>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
-      </div>
-
-      {/* Small Scroll Indicator */}
-      <div className="hero-scroll-cue mt-8 lg:mt-0 lg:absolute lg:bottom-5 lg:left-1/2 lg:-translate-x-1/2 flex justify-center z-20 will-change-transform">
-        <a
-          href="#about"
-          onClick={(e) => scrollToSection(e, '#about')}
-          aria-label="Scroll to About section"
-          className="hero-scroll-cue-inner group flex flex-col items-center gap-1.5 text-slate-400 dark:text-zinc-500 hover:text-slate-900 dark:hover:text-white transition-colors will-change-transform"
-        >
-          <span className="text-[10px] font-mono tracking-[0.22em] uppercase">
-            Scroll
-          </span>
-          <div className="w-5 h-7 rounded-full border border-slate-300 dark:border-zinc-700 group-hover:border-slate-900 dark:group-hover:border-white flex justify-center pt-1.5 transition-colors">
-            <div className="hero-scroll-dot w-1 h-1.5 rounded-full bg-slate-700 dark:bg-zinc-300 will-change-transform" />
-          </div>
-          <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:translate-y-0.5 transition-transform" />
-        </a>
       </div>
     </section>
   );

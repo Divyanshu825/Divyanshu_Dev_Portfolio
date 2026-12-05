@@ -25,7 +25,7 @@ export default function App() {
       <CustomCursor />
 
       {/* Main Website Structure */}
-      <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300 relative selection:bg-purple-500/30 selection:text-purple-200">
+      <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300 relative selection:bg-[#FF5E1A]/30 selection:text-orange-200">
         <Navbar />
         <main>
           <HeroSection />
