@@ -1,203 +1,277 @@
-import React, { useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, MeshDistortMaterial, Sphere, Sparkles } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useLayoutEffect, Component } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { Environment, Lightformer, ContactShadows } from '@react-three/drei';
+import gsap from 'gsap';
 
-// Interactive Central Core Sphere
-function CoreSphere({ mousePosition }) {
-  const meshRef = useRef();
-  const wireframeRef = useRef();
-
-  useFrame((state, delta) => {
-    if (meshRef.current) {
-      // Natural fluid rotation
-      meshRef.current.rotation.x += delta * 0.25;
-      meshRef.current.rotation.y += delta * 0.35;
-
-      // Subtle mouse tracking interpolation
-      const targetX = (mousePosition.current.x * Math.PI) / 6;
-      const targetY = (mousePosition.current.y * Math.PI) / 6;
-      meshRef.current.position.x = THREE.MathUtils.lerp(meshRef.current.position.x, targetX * 0.6, 0.05);
-      meshRef.current.position.y = THREE.MathUtils.lerp(meshRef.current.position.y, targetY * 0.6, 0.05);
+/* -------------------------------------------------------------------------- */
+/*  WebGL Error Boundary for graceful fallback                                */
+/* -------------------------------------------------------------------------- */
+class WebGLErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch() {
+    // Graceful degradation
+  }
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
     }
-    if (wireframeRef.current) {
-      wireframeRef.current.rotation.x -= delta * 0.2;
-      wireframeRef.current.rotation.y -= delta * 0.25;
-    }
-  });
+    return this.props.children;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Minimal Monochrome Abstract 3D Composition                                */
+/* -------------------------------------------------------------------------- */
+function MinimalGeometricSculpture({ isDark, isMobile, reducedMotion, onRegisterParallax }) {
+  const stageRef = useRef();
+  const groupRef = useRef();
+  const mainTorusRef = useRef();
+  const innerCoreRef = useRef();
+  const accentRingRef = useRef();
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      if (!stageRef.current || !groupRef.current) return;
+
+      if (!reducedMotion) {
+        // Gentle calm floating motion
+        gsap.to(groupRef.current.position, {
+          y: 0.12,
+          duration: 3.6,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true,
+        });
+
+        // Subtle, unhurried rotation on monochrome shapes
+        if (mainTorusRef.current) {
+          gsap.to(mainTorusRef.current.rotation, {
+            y: Math.PI * 2,
+            duration: 36,
+            ease: 'none',
+            repeat: -1,
+          });
+          gsap.to(mainTorusRef.current.rotation, {
+            x: 0.65,
+            duration: 9,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+          });
+        }
+
+        if (innerCoreRef.current) {
+          gsap.to(innerCoreRef.current.rotation, {
+            x: -Math.PI * 2,
+            y: Math.PI * 2,
+            duration: 42,
+            ease: 'none',
+            repeat: -1,
+          });
+        }
+
+        if (accentRingRef.current) {
+          gsap.to(accentRingRef.current.rotation, {
+            z: -Math.PI * 2,
+            duration: 32,
+            ease: 'none',
+            repeat: -1,
+          });
+        }
+      }
+
+      // Subtle mouse-following parallax on desktop
+      if (!reducedMotion && !isMobile && onRegisterParallax) {
+        const rotYTo = gsap.quickTo(stageRef.current.rotation, 'y', {
+          duration: 0.9,
+          ease: 'power3.out',
+        });
+        const rotXTo = gsap.quickTo(stageRef.current.rotation, 'x', {
+          duration: 0.9,
+          ease: 'power3.out',
+        });
+
+        onRegisterParallax((nx, ny) => {
+          rotYTo(nx * 0.18);
+          rotXTo(ny * 0.12);
+        });
+      }
+    });
+
+    return () => {
+      onRegisterParallax?.(null);
+      ctx.revert();
+    };
+  }, [isMobile, reducedMotion, onRegisterParallax]);
+
+  const primarySurface = isDark ? '#E4E4E7' : '#262626';
+  const secondarySurface = isDark ? '#27272A' : '#A3A3A3';
+  const accentColor = isDark ? '#8B5CF6' : '#7C3AED';
+  const wireColor = isDark ? '#52525B' : '#737373';
 
   return (
-    <group>
-      {/* Inner Distorted Glowing Sphere */}
-      <Sphere ref={meshRef} args={[1.65, 64, 64]} scale={1.1}>
-        <MeshDistortMaterial
-          color="#8B5CF6"
-          attach="material"
-          distort={0.42}
-          speed={2.2}
-          roughness={0.15}
-          metalness={0.85}
-          clearcoat={1}
-          clearcoatRoughness={0.1}
-          emissive="#3B0764"
-          emissiveIntensity={0.6}
-        />
-      </Sphere>
+    <group ref={stageRef}>
+      <group ref={groupRef} position={[0, -0.04, 0]}>
+        {/* 1. Primary Brushed Monochrome Torus */}
+        <mesh ref={mainTorusRef} rotation={[0.45, 0.2, 0.15]} castShadow>
+          <torusGeometry args={[1.05, 0.22, 48, 128]} />
+          <meshPhysicalMaterial
+            color={primarySurface}
+            metalness={0.88}
+            roughness={0.18}
+            clearcoat={0.6}
+            clearcoatRoughness={0.15}
+            envMapIntensity={isDark ? 1.35 : 1.15}
+          />
+        </mesh>
 
-      {/* Outer futuristic geometric wireframe cage */}
-      <mesh ref={wireframeRef} scale={2.05}>
-        <icosahedronGeometry args={[1, 1]} />
-        <meshStandardMaterial
-          color="#06B6D4"
-          wireframe
-          transparent
-          opacity={0.35}
-          emissive="#06B6D4"
-          emissiveIntensity={0.4}
-        />
-      </mesh>
+        {/* 2. Inner Minimal Faceted Geometric Core */}
+        <group ref={innerCoreRef}>
+          <mesh>
+            <icosahedronGeometry args={[0.46, 0]} />
+            <meshPhysicalMaterial
+              color={secondarySurface}
+              metalness={0.82}
+              roughness={0.22}
+              clearcoat={0.5}
+              envMapIntensity={1.2}
+            />
+          </mesh>
+          <mesh scale={1.16}>
+            <icosahedronGeometry args={[0.46, 0]} />
+            <meshBasicMaterial
+              color={wireColor}
+              wireframe
+              transparent
+              opacity={isDark ? 0.35 : 0.28}
+            />
+          </mesh>
+        </group>
+
+        {/* 3. Slender Outer Accent Ring */}
+        <mesh ref={accentRingRef} rotation={[1.18, -0.35, 0]}>
+          <torusGeometry args={[1.54, 0.014, 16, 128]} />
+          <meshStandardMaterial
+            color={accentColor}
+            emissive={accentColor}
+            emissiveIntensity={isDark ? 0.45 : 0.2}
+            metalness={0.6}
+            roughness={0.25}
+          />
+        </mesh>
+      </group>
+
+      {/* Soft Ground Contact Shadow */}
+      <ContactShadows
+        position={[0, -1.65, 0]}
+        opacity={isDark ? 0.55 : 0.2}
+        scale={6.5}
+        blur={2.6}
+        far={3.5}
+        color={isDark ? '#000000' : '#171717'}
+      />
     </group>
   );
 }
 
-// Floating Geometric Orbiters
-function FloatingElements() {
-  const octaRef = useRef();
-  const dodecaRef = useRef();
-  const torusRef = useRef();
-
-  useFrame((state, delta) => {
-    if (octaRef.current) {
-      octaRef.current.rotation.x += delta * 0.5;
-      octaRef.current.rotation.y += delta * 0.4;
-    }
-    if (dodecaRef.current) {
-      dodecaRef.current.rotation.x -= delta * 0.4;
-      dodecaRef.current.rotation.z += delta * 0.3;
-    }
-    if (torusRef.current) {
-      torusRef.current.rotation.x += delta * 0.6;
-      torusRef.current.rotation.y += delta * 0.6;
-    }
-  });
-
+/* -------------------------------------------------------------------------- */
+/*  Minimal Fallback for No-WebGL Environments                                */
+/* -------------------------------------------------------------------------- */
+function MinimalFallback({ isDark }) {
   return (
-    <>
-      {/* Floating Octahedron */}
-      <Float speed={2.5} rotationIntensity={1.5} floatIntensity={2} position={[-2.7, 1.6, -0.5]}>
-        <mesh ref={octaRef} scale={0.55}>
-          <octahedronGeometry args={[1, 0]} />
-          <meshStandardMaterial
-            color="#06B6D4"
-            roughness={0.2}
-            metalness={0.9}
-            emissive="#0891B2"
-            emissiveIntensity={0.5}
+    <div className="w-full h-full flex items-center justify-center relative select-none">
+      <div
+        className={`w-48 h-48 sm:w-56 sm:h-56 rounded-full border flex items-center justify-center ${isDark ? 'border-[#262626] bg-[#0A0A0A]' : 'border-[#E5E5E5] bg-white'
+          }`}
+      >
+        <div
+          className={`w-28 h-28 rounded-full border ${isDark ? 'border-[#8B5CF6]/50' : 'border-[#7C3AED]/40'
+            } flex items-center justify-center`}
+        >
+          <div
+            className={`w-10 h-10 rotate-45 border ${isDark ? 'border-white/40' : 'border-[#171717]/40'
+              }`}
           />
-        </mesh>
-      </Float>
-
-      {/* Floating Dodecahedron */}
-      <Float speed={3} rotationIntensity={1.8} floatIntensity={2.5} position={[2.8, -1.4, 0.2]}>
-        <mesh ref={dodecaRef} scale={0.6}>
-          <dodecahedronGeometry args={[1, 0]} />
-          <meshStandardMaterial
-            color="#A855F7"
-            roughness={0.15}
-            metalness={0.85}
-            emissive="#7E22CE"
-            emissiveIntensity={0.4}
-          />
-        </mesh>
-      </Float>
-
-      {/* Floating Torus Knot */}
-      <Float speed={2} rotationIntensity={1.2} floatIntensity={1.8} position={[2.5, 1.8, -1]}>
-        <mesh ref={torusRef} scale={0.35}>
-          <torusKnotGeometry args={[1, 0.3, 64, 16]} />
-          <meshStandardMaterial
-            color="#38BDF8"
-            wireframe
-            transparent
-            opacity={0.65}
-            emissive="#0284C7"
-            emissiveIntensity={0.4}
-          />
-        </mesh>
-      </Float>
-    </>
-  );
-}
-
-// Dynamic Mouse Follower Light
-function DynamicLight({ mousePosition }) {
-  const lightRef = useRef();
-
-  useFrame(() => {
-    if (lightRef.current) {
-      lightRef.current.position.x = mousePosition.current.x * 5;
-      lightRef.current.position.y = mousePosition.current.y * 5;
-    }
-  });
-
-  return <pointLight ref={lightRef} position={[0, 0, 4]} intensity={2.5} color="#C084FC" distance={10} />;
-}
-
-// Fallback 2D Animated Canvas if WebGL is unavailable or on low-power devices
-function FallbackCanvas() {
-  return (
-    <div className="w-full h-full flex items-center justify-center relative overflow-hidden">
-      <div className="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-purple-600 via-indigo-600 to-cyan-400 blur-2xl opacity-40 animate-pulse-slow" />
-      <div className="absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full border border-purple-500/40 animate-spin-slow" />
-      <div className="absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full border border-cyan-400/30 animate-spin-slow" style={{ animationDirection: 'reverse' }} />
+        </div>
+      </div>
     </div>
   );
 }
 
-export default function HeroScene3D() {
-  const mousePosition = useRef({ x: 0, y: 0 });
-
-  const handlePointerMove = (e) => {
-    const { clientX, clientY } = e;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    mousePosition.current = {
-      x: (clientX / width) * 2 - 1,
-      y: -(clientY / height) * 2 + 1,
-    };
-  };
-
+/* -------------------------------------------------------------------------- */
+/*  Main Exported Compact 3D Visual                                           */
+/* -------------------------------------------------------------------------- */
+export default function HeroScene3D({
+  isDark = true,
+  isMobile = false,
+  reducedMotion = false,
+  onRegisterParallax,
+}) {
   return (
-    <div
-      onPointerMove={handlePointerMove}
-      className="w-full h-full relative cursor-grab active:cursor-grabbing"
-      aria-hidden="true"
-    >
-      <React.Suspense fallback={<FallbackCanvas />}>
-        <Canvas
-          camera={{ position: [0, 0, 5.5], fov: 45 }}
-          dpr={[1, 1.8]}
-          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        >
-          {/* Ambient & Directional Lighting */}
-          <ambientLight intensity={0.7} />
-          <directionalLight position={[10, 10, 5]} intensity={1.8} color="#FFFFFF" />
-          <directionalLight position={[-10, -10, -5]} intensity={1.2} color="#06B6D4" />
-          <DynamicLight mousePosition={mousePosition} />
+    <div className="w-full h-full relative" aria-hidden="true">
+      <WebGLErrorBoundary fallback={<MinimalFallback isDark={isDark} />}>
+        <React.Suspense fallback={<MinimalFallback isDark={isDark} />}>
+          <Canvas
+            shadows
+            camera={{ position: [0, 0.15, 5.1], fov: 38 }}
+            dpr={isMobile ? [1, 1.35] : [1, 1.75]}
+            gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          >
+            {/* Clean Offline Studio Lightformers */}
+            <Environment resolution={256} frames={1}>
+              <Lightformer
+                form="rect"
+                intensity={isDark ? 3.2 : 3.6}
+                color="#FFFFFF"
+                scale={[8, 4, 1]}
+                position={[0, 5, 2]}
+                rotation={[Math.PI / 2, 0, 0]}
+              />
+              <Lightformer
+                form="rect"
+                intensity={2.2}
+                color="#F4F4F5"
+                scale={[2, 8, 1]}
+                position={[-5, 1, 2]}
+                rotation={[0, Math.PI / 2, 0]}
+              />
+              <Lightformer
+                form="rect"
+                intensity={1.6}
+                color={isDark ? '#8B5CF6' : '#7C3AED'}
+                scale={[1.5, 6, 1]}
+                position={[5, 0, -2]}
+                rotation={[0, -Math.PI / 2, 0]}
+              />
+              <Lightformer
+                form="rect"
+                intensity={1.4}
+                color={isDark ? '#E4E4E7' : '#D4D4D8'}
+                scale={[7, 2, 1]}
+                position={[0, -2, 5]}
+              />
+            </Environment>
 
-          {/* Sparkles / Cosmic Digital Dust */}
-          <Sparkles count={70} scale={8} size={2.5} speed={0.4} color="#C084FC" opacity={0.6} />
-          <Sparkles count={40} scale={6} size={2} speed={0.6} color="#38BDF8" opacity={0.7} />
+            {/* Controlled Neutral Studio Lighting */}
+            <ambientLight intensity={isDark ? 0.45 : 0.75} />
+            <directionalLight position={[5, 6, 5]} intensity={1.4} color="#FFFFFF" castShadow />
+            <directionalLight position={[-4, -2, -3]} intensity={0.6} color="#E4E4E7" />
 
-          {/* Central Animated Sphere */}
-          <Float speed={1.8} rotationIntensity={0.6} floatIntensity={1.2}>
-            <CoreSphere mousePosition={mousePosition} />
-          </Float>
-
-          {/* Orbiting Geometric Elements */}
-          <FloatingElements />
-        </Canvas>
-      </React.Suspense>
+            <MinimalGeometricSculpture
+              isDark={isDark}
+              isMobile={isMobile}
+              reducedMotion={reducedMotion}
+              onRegisterParallax={onRegisterParallax}
+            />
+          </Canvas>
+        </React.Suspense>
+      </WebGLErrorBoundary>
     </div>
   );
 }

@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Globe, Layers, Smartphone, Network, LayoutDashboard, Sparkles, ArrowRight, Check } from 'lucide-react';
 import { servicesData } from '../../data/portfolioData';
 
-// Map icon strings to Lucide components
 const SERVICE_ICONS = {
   Globe,
   Layers,
@@ -17,11 +16,11 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative py-28 bg-[#0B0F1D] dark:bg-[#0B0F1D] light:bg-[#F1F5F9] text-white dark:text-white light:text-slate-900 overflow-hidden"
+      className="relative py-28 bg-[#F3EEE9] dark:bg-[#0D0603] text-slate-900 dark:text-white overflow-hidden transition-colors duration-300"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/3 right-1/4 w-96 h-96 rounded-full bg-purple-600/10 blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/3 left-1/4 w-96 h-96 rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none" />
+      <div className="absolute top-1/3 right-1/4 w-96 h-96 rounded-full bg-[#FF5E1A]/5 dark:bg-[#FF5E1A]/10 blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-1/3 left-1/4 w-96 h-96 rounded-full bg-amber-500/5 dark:bg-amber-500/10 blur-[130px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -30,7 +29,7 @@ export default function ServicesSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 dark:bg-cyan-500/10 light:bg-cyan-100 border border-cyan-500/20 text-cyan-400 dark:text-cyan-400 light:text-cyan-700 text-xs font-mono mb-4"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 dark:bg-[#FF5E1A]/10 border border-orange-200 dark:border-[#FF5E1A]/25 text-[#EA580C] dark:text-[#FF5E1A] text-xs font-mono mb-4"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>SOLUTIONS &amp; EXPERTISE</span>
@@ -40,10 +39,10 @@ export default function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-white dark:text-white light:text-slate-900 mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white mb-4"
           >
             Premium Digital{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5E1A] to-amber-500 dark:from-[#FF5E1A] dark:to-amber-300">
               Services &amp; Offerings
             </span>
           </motion.h2>
@@ -52,7 +51,7 @@ export default function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-slate-400 dark:text-slate-400 light:text-slate-600 text-base max-w-2xl mx-auto"
+            className="text-slate-600 dark:text-stone-400 text-base max-w-2xl mx-auto"
           >
             Tailored engineering services designed to turn bold ideas into high-converting, resilient digital products.
           </motion.p>
@@ -70,32 +69,32 @@ export default function ServicesSection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
                 whileHover={{ y: -8 }}
-                className="group relative p-8 rounded-3xl bg-[#101626]/80 dark:bg-[#101626]/80 light:bg-white border border-white/5 dark:border-white/5 light:border-slate-200 shadow-xl hover:border-purple-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative p-8 rounded-3xl bg-white dark:bg-[#140B06]/85 border border-stone-200 dark:border-white/10 shadow-md dark:shadow-xl hover:border-[#FF5E1A]/60 transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
                 {/* Glow backdrop on hover */}
-                <div className="absolute -top-24 -right-24 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl group-hover:bg-purple-500/20 transition-all pointer-events-none" />
+                <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#FF5E1A]/5 dark:bg-[#FF5E1A]/10 rounded-full blur-3xl group-hover:bg-[#FF5E1A]/15 dark:group-hover:bg-[#FF5E1A]/20 transition-all pointer-events-none" />
 
                 <div>
                   {/* Service Icon */}
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600/20 to-cyan-500/20 border border-purple-500/30 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-purple-400 transition-all duration-300 shadow-inner">
-                    <IconComponent className="w-7 h-7 text-cyan-400 group-hover:text-purple-300 transition-colors" />
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#FF5E1A]/15 to-amber-500/15 dark:from-[#FF5E1A]/20 dark:to-amber-500/20 border border-orange-200 dark:border-[#FF5E1A]/30 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-[#FF5E1A] transition-all duration-300 shadow-inner">
+                    <IconComponent className="w-7 h-7 text-[#FF5E1A] group-hover:text-amber-500 dark:group-hover:text-amber-300 transition-colors" />
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl font-bold font-display text-white dark:text-white light:text-slate-900 mb-3 group-hover:text-purple-300 dark:group-hover:text-purple-300 light:group-hover:text-purple-700 transition-colors">
+                  <h3 className="text-xl font-bold font-display text-slate-900 dark:text-white mb-3 group-hover:text-[#FF5E1A] transition-colors">
                     {service.title}
                   </h3>
 
                   {/* Short description */}
-                  <p className="text-xs sm:text-sm text-slate-400 dark:text-slate-400 light:text-slate-600 mb-6 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-stone-400 mb-6 leading-relaxed">
                     {service.shortDesc}
                   </p>
 
                   {/* Feature checklist */}
                   <ul className="space-y-2.5 mb-8">
                     {service.features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-start gap-2.5 text-xs text-slate-300 dark:text-slate-300 light:text-slate-600">
-                        <span className="w-4 h-4 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0 mt-0.5">
+                      <li key={fIdx} className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-stone-300">
+                        <span className="w-4 h-4 rounded-full bg-orange-100 dark:bg-[#FF5E1A]/20 text-[#EA580C] dark:text-[#FF5E1A] flex items-center justify-center shrink-0 mt-0.5">
                           <Check className="w-2.5 h-2.5" />
                         </span>
                         <span>{feat}</span>
@@ -107,7 +106,7 @@ export default function ServicesSection() {
                 {/* Inquiry CTA */}
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/5 dark:bg-white/5 light:bg-slate-100 hover:bg-gradient-to-r hover:from-purple-600 hover:to-cyan-600 hover:text-white text-xs font-semibold text-slate-300 dark:text-slate-300 light:text-slate-700 transition-all duration-300 group-hover:shadow-md"
+                  className="inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-stone-100 dark:bg-white/5 hover:bg-[#FF5E1A] hover:text-white text-xs font-semibold text-slate-700 dark:text-stone-300 transition-all duration-300 group-hover:shadow-md"
                 >
                   <span>Request This Service</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
